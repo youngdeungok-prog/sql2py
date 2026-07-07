@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sql2py"
+version = "0.1.0"
+description = "Oracle PL/SQL -> Python SQLAlchemy 2.0 converter with bilingual (KO/EN) documentation generator"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "sql2py contributors" }]
+keywords = ["oracle", "plsql", "sqlalchemy", "converter", "migration"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Database",
+    "Topic :: Software Development :: Code Generators",
+]
+dependencies = [
+    "click>=8.1",
+    "rich>=13.7",
+    "jinja2>=3.1",
+    "sqlalchemy[asyncio]>=2.0",
+]
+
+[project.optional-dependencies]
+api = [
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "black>=24.0",
+    "isort>=5.13",
+    "mypy>=1.9",
+]
+
+[project.scripts]
+sql2py = "cli:main"
+
+[tool.setuptools]
+py-modules = ["cli"]
+packages = ["converter", "docgen", "models"]
+
+[tool.setuptools.package-data]
+docgen = ["templates/*.j2"]
+
+[tool.black]
+line-length = 88
+target-version = ["py311"]
+
+[tool.isort]
+profile = "black"
+line_length = 88
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_ignores = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,47 @@
+<a id="{{ doc.python_name }}"></a>
+## `{{ doc.python_name }}` <sub>({{ doc.kind | upper }}: `{{ doc.original_name }}`{% if doc.package %}, Package: `{{ doc.package }}`{% endif %})</sub>
+
+### 목적 / Purpose
+
+- 🇰🇷 **한국어**: {{ doc.purpose_ko }}
+- 🇺🇸 **English**: {{ doc.purpose_en }}
+
+### 파라미터 / Parameters
+
+| 이름 / Name | Python 타입 | Oracle 타입 | 방향 / Direction | 설명 / Description |
+|---|---|---|---|---|
+| `session` | `AsyncSession` | - | IN | 비동기 DB 세션 / async DB session |
+{% for p in doc.params %}
+| `{{ p.name }}` | `{{ p.python_type }}` | `{{ p.oracle_type }}` | {{ p.direction }} | {{ p.description }} |
+{% endfor %}
+
+### 반환값 / Return Value
+
+- **타입 / Type**: `{{ doc.returns }}`
+- 🇰🇷 {{ doc.return_description_ko }}
+- 🇺🇸 {{ doc.return_description_en }}
+
+### 사용 예시 / Usage Example
+
+```python
+{{ doc.usage_example }}
+```
+
+{% if doc.notes %}
+### 검토 필요 / Review Notes
+
+{% for note in doc.notes %}
+- ⚠️ {{ note }}
+{% endfor %}
+
+{% endif %}
+### 원본 PL/SQL / Original Source
+
+<details>
+<summary>원본 소스 보기 / Show original PL/SQL</summary>
+
+```sql
+{{ doc.original_source }}
+```
+
+</details>

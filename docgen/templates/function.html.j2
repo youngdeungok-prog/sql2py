@@ -1,0 +1,61 @@
+<section id="{{ doc.python_name }}" class="sql2py-function">
+  <h2><code>{{ doc.python_name }}</code>
+    <small>({{ doc.kind | upper }}: <code>{{ doc.original_name }}</code>{% if doc.package %}, Package: <code>{{ doc.package }}</code>{% endif %})</small>
+  </h2>
+
+  <h3>목적 / Purpose</h3>
+  <ul>
+    <li>🇰🇷 <strong>한국어</strong>: {{ doc.purpose_ko }}</li>
+    <li>🇺🇸 <strong>English</strong>: {{ doc.purpose_en }}</li>
+  </ul>
+
+  <h3>파라미터 / Parameters</h3>
+  <table border="1" cellpadding="6" cellspacing="0">
+    <thead>
+      <tr>
+        <th>이름 / Name</th><th>Python 타입</th><th>Oracle 타입</th>
+        <th>방향 / Direction</th><th>설명 / Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>session</code></td><td><code>AsyncSession</code></td>
+        <td>-</td><td>IN</td><td>비동기 DB 세션 / async DB session</td>
+      </tr>
+      {% for p in doc.params %}
+      <tr>
+        <td><code>{{ p.name }}</code></td>
+        <td><code>{{ p.python_type }}</code></td>
+        <td><code>{{ p.oracle_type }}</code></td>
+        <td>{{ p.direction }}</td>
+        <td>{{ p.description }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h3>반환값 / Return Value</h3>
+  <ul>
+    <li><strong>타입 / Type</strong>: <code>{{ doc.returns }}</code></li>
+    <li>🇰🇷 {{ doc.return_description_ko }}</li>
+    <li>🇺🇸 {{ doc.return_description_en }}</li>
+  </ul>
+
+  <h3>사용 예시 / Usage Example</h3>
+  <pre><code class="language-python">{{ doc.usage_example }}</code></pre>
+
+  {% if doc.notes %}
+  <h3>검토 필요 / Review Notes</h3>
+  <ul>
+    {% for note in doc.notes %}
+    <li>⚠️ {{ note }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+
+  <h3>원본 PL/SQL / Original Source</h3>
+  <details>
+    <summary>원본 소스 보기 / Show original PL/SQL</summary>
+    <pre><code class="language-sql">{{ doc.original_source }}</code></pre>
+  </details>
+</section>
